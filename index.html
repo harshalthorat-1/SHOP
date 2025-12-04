@@ -468,32 +468,94 @@
                 </section>
 
                 {/* Commission/Contact Section */}
-                <section id="commissions" className="py-20 px-5">
-                    <div className="max-w-xl mx-auto bg-white p-8 md:p-12 rounded-[2rem] shadow-xl border border-stone-100 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-rose-100 rounded-bl-[100%] opacity-50"></div>
-                    <div className="text-center mb-8 relative z-10">
-                        <h2 className="text-3xl font-serif font-bold mb-2">Custom Commissions</h2>
-                        <p className="text-stone-500">Have a specific color or animal in mind? Let's chat!</p>
-                    </div>
-                    <form className="space-y-4 relative z-10" onSubmit={(e) => {e.preventDefault(); showToast("Message sent! I'll get back to you soon.")}}>
-                        <div>
-                        <label className="block text-sm font-bold text-stone-700 mb-1 ml-1">Your Name</label>
-                        <input type="text" className="w-full bg-stone-50 border-2 border-stone-100 rounded-xl p-4 focus:outline-none focus:border-rose-300 focus:bg-white transition-colors" placeholder="Name" required />
-                        </div>
-                        <div>
-                        <label className="block text-sm font-bold text-stone-700 mb-1 ml-1">Email Address</label>
-                        <input type="email" className="w-full bg-stone-50 border-2 border-stone-100 rounded-xl p-4 focus:outline-none focus:border-rose-300 focus:bg-white transition-colors" placeholder="Email" required />
-                        </div>
-                        <div>
-                        <label className="block text-sm font-bold text-stone-700 mb-1 ml-1">What would you like?</label>
-                        <textarea className="w-full bg-stone-50 border-2 border-stone-100 rounded-xl p-4 h-32 focus:outline-none focus:border-rose-300 focus:bg-white transition-colors resize-none" placeholder="I'd love a blue octopus..." required></textarea>
-                        </div>
-                        <button className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-stone-900/20 active:scale-95 flex items-center justify-center gap-2 group">
-                        Send Request <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                        </button>
-                    </form>
-                    </div>
-                </section>
+<section id="commissions" className="py-20 px-5">
+  <div className="max-w-xl mx-auto bg-white p-8 md:p-12 rounded-[2rem] shadow-xl border border-stone-100 relative overflow-hidden">
+    
+    {/* Background bubble */}
+    <div className="absolute top-0 right-0 w-32 h-32 bg-rose-100 rounded-bl-[100%] opacity-50"></div>
+
+    <div className="text-center mb-8 relative z-10">
+      <h2 className="text-3xl font-serif font-bold mb-2">Custom Commissions</h2>
+      <p className="text-stone-500">Have a specific color or animal in mind? Let's chat!</p>
+    </div>
+
+    {/* FORM */}
+    <form 
+      className="space-y-4 relative z-10"
+      onSubmit={(e) => {
+        e.preventDefault();
+
+        const name = e.target.name.value;
+        const email = e.target.email.value;
+        const message = e.target.message.value;
+
+        // Your WhatsApp number (WITHOUT + or 0)
+        const phone = "918767505476";
+
+        const text = 
+`New Custom Commission Request:
+👤 Name: ${name}
+📧 Email: ${email}
+📝 Message: ${message}`;
+
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+        window.open(url, "_blank"); // open WhatsApp
+      }}
+    >
+
+      {/* NAME */}
+      <div>
+        <label className="block text-sm font-bold text-stone-700 mb-1 ml-1">Your Name</label>
+        <input 
+          name="name"
+          type="text" 
+          className="w-full bg-stone-50 border-2 border-stone-100 rounded-xl p-4 
+                     focus:outline-none focus:border-rose-300 focus:bg-white transition-colors"
+          placeholder="Name" 
+          required 
+        />
+      </div>
+
+      {/* EMAIL */}
+      <div>
+        <label className="block text-sm font-bold text-stone-700 mb-1 ml-1">Email Address</label>
+        <input 
+          name="email"
+          type="email" 
+          className="w-full bg-stone-50 border-2 border-stone-100 rounded-xl p-4 
+                     focus:outline-none focus:border-rose-300 focus:bg-white transition-colors"
+          placeholder="Email" 
+          required 
+        />
+      </div>
+
+      {/* MESSAGE */}
+      <div>
+        <label className="block text-sm font-bold text-stone-700 mb-1 ml-1">What would you like?</label>
+        <textarea 
+          name="message"
+          className="w-full bg-stone-50 border-2 border-stone-100 rounded-xl p-4 h-32 
+                     focus:outline-none focus:border-rose-300 focus:bg-white transition-colors resize-none"
+          placeholder="I'd love a blue octopus..." 
+          required
+        ></textarea>
+      </div>
+
+      {/* SUBMIT BUTTON */}
+      <button 
+        className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold py-4 rounded-xl 
+                   transition-all shadow-lg shadow-stone-900/20 active:scale-95 flex items-center 
+                   justify-center gap-2 group"
+      >
+        Send Request 
+        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+      </button>
+    
+    </form>
+  </div>
+</section>
+
 
                 {/* Footer */}
                 <footer className="bg-white border-t border-stone-100 text-stone-500 py-12 px-5 text-center">
